@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Архитектура события — премиальное event-агентство полного цикла</title>
+<meta name="description" content="Проектируем события так же тщательно, как архитекторы проектируют пространства. 240+ реализованных проектов, 38 городов, 12 лет опыта. Корпоративные форумы, брендовые запуски, частные вечера, церемонии.">
+<meta name="keywords" content="event-агентство, организация мероприятий, премиальные события, event-продакшн, корпоративные мероприятия, частные вечера, сценография">
+<meta name="author" content="Архитектура события">
+<link rel="canonical" href="https://architecture-event.ru/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F2EFE8">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Архитектура события">
+<meta property="og:title" content="Архитектура события — события, которые становятся частью истории">
+<meta property="og:description" content="Проектируем пространства, сценарии и эмоции. 240+ проектов в 38 городах за 12 лет. Обсудите своё событие с командой полного цикла.">
+<meta property="og:url" content="https://architecture-event.ru/">
+<meta property="og:image" content="https://architecture-event.ru/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Архитектура события — премиальное event-агентство">
+<meta name="twitter:description" content="240+ проектов. 38 городов. 12 лет опыта. Проектируем события так же тщательно, как архитекторы проектируют пространства.">
+<meta name="twitter:image" content="https://architecture-event.ru/og-cover.jpg">
+
+<!-- Preconnect / Preload -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="EventAgency.css">
+<link rel="stylesheet" href="EventAgency.css">
+
+<!-- Schema.org: Organization -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Архитектура события",
+  "url": "https://architecture-event.ru/",
+  "description": "Премиальное event-агентство полного цикла: концепция, пространство, продакшн и режиссура события.",
+  "foundingDate": "2014",
+  "sameAs": [
+    "https://t.me/architecture_event",
+    "https://wa.me/74950000000"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+7-495-000-00-00",
+    "email": "hello@architecture-event.ru",
+    "areaServed": ["RU", "AE", "EU"],
+    "availableLanguage": ["ru", "en"]
+  }
+}
+</script>
+
+<!-- Schema.org: LocalBusiness -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Архитектура события",
+  "image": "https://architecture-event.ru/og-cover.jpg",
+  "priceRange": "$$$$",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "addressLocality": "Москва",
+      "addressCountry": "RU"
+    },
+    {
+      "@type": "PostalAddress",
+      "addressLocality": "Дубай",
+      "addressCountry": "AE"
+    }
+  ]
+}
+</script>
+
+<!-- Schema.org: Event example -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "ATLAS",
+  "location": {
+    "@type": "Place",
+    "name": "Дубай",
+    "address": "Dubai, UAE"
+  },
+  "startDate": "2026-03-14",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "organizer": {
+    "@type": "Organization",
+    "name": "Архитектура события"
+  }
+}
+</script>
+
+<!-- Schema.org: FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Когда нужно начинать подготовку?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Крупные проекты закладываем на 3–12 месяцев до даты — этого требует бронирование площадок, работа с подрядчиками и разработка сценографии. Точечные форматы можно собрать быстрее." }
+    },
+    {
+      "@type": "Question",
+      "name": "Работаете ли вы в других городах?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да. За 12 лет реализовали проекты в 38 городах, включая Москву, Дубай и площадки в Европе. Работаем с локальными подрядчиками на месте." }
+    },
+    {
+      "@type": "Question",
+      "name": "Как формируется бюджет?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Бюджет складывается из концепции, площадки, продакшна и количества гостей. После брифа присылаем структуру сметы до старта работ." }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли заказать только продакшн?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да, берём в работу отдельные блоки — сценографию, свет, техническую реализацию — если концепция уже готова у вас или у другой команды." }
+    },
+    {
+      "@type": "Question",
+      "name": "Создаёте ли вы концепцию с нуля?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Это основная часть работы. Начинаем с исследования бренда и аудитории, затем формируем центральную идею события." }
+    },
+    {
+      "@type": "Question",
+      "name": "Работаете ли вы с международными подрядчиками?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да, в проектах за пределами России привлекаем проверенную сеть из 74 подрядчиков в разных странах." }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько времени занимает реализация проекта?",
+      "acceptedAnswer": { "@type": "Answer", "text": "От первой встречи до финального события — обычно от 3 до 12 месяцев, в зависимости от масштаба и количества локаций." }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли организовать полностью закрытое мероприятие?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Да, работаем с приватными форматами: закрытый список гостей, NDA с подрядчиками, ограниченный доступ к площадке." }
+    }
+  ]
+}
+</script>
+
+<!-- Schema.org: Breadcrumb -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://architecture-event.ru/" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ================= ПРЕЛОАДЕР ================= -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-mark">
+      <svg class="preloader-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="preloader-ring-track" cx="60" cy="60" r="54"></circle>
+        <circle class="preloader-ring-progress" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <span class="preloader-glyph">АС</span>
+    </div>
+    <div class="preloader-label">
+      <span class="preloader-word">АРХИТЕКТУРА СОБЫТИЯ</span>
+      <div class="preloader-progress-row">
+        <div class="preloader-bar">
+          <div class="preloader-bar-fill" data-preloader-fill></div>
+        </div>
+        <span class="preloader-count" data-preloader-count>00</span>
+      </div>
+    </div>
+  </div>
+  <div class="preloader-panel preloader-panel--left" aria-hidden="true"></div>
+  <div class="preloader-panel preloader-panel--right" aria-hidden="true"></div>
+</div>
+
+<!-- ================= ПРОЖЕКТОР КУРСОРА (desktop only, создаётся JS) ================= -->
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- ================= ШАПКА / НАВИГАЦИЯ ================= -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="Архитектура события — на главную">
+      <span class="logo-mark" aria-hidden="true">АС</span>
+      <span class="logo-text">Архитектура<br>события</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#philosophy" data-nav-link>Философия</a></li>
+        <li><a href="#directions" data-nav-link>Направления</a></li>
+        <li><a href="#projects" data-nav-link>Проекты</a></li>
+        <li><a href="#process" data-nav-link>Процесс</a></li>
+        <li><a href="#proof" data-nav-link>Масштаб</a></li>
+        <li><a href="#team" data-nav-link>Команда</a></li>
+        <li><a href="#contact" data-nav-link>Контакты</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="btn btn-primary btn-header">Обсудить проект</a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-toggle-line"></span>
+      <span class="menu-toggle-line"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= МОБИЛЬНОЕ МЕНЮ ================= -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Мобильная навигация">
+    <ul>
+      <li style="--i:0"><a href="#philosophy" data-nav-link><span class="mobile-menu-index">01</span><span class="mobile-menu-label">Философия</span></a></li>
+      <li style="--i:1"><a href="#directions" data-nav-link><span class="mobile-menu-index">02</span><span class="mobile-menu-label">Направления</span></a></li>
+      <li style="--i:2"><a href="#projects" data-nav-link><span class="mobile-menu-index">03</span><span class="mobile-menu-label">Проекты</span></a></li>
+      <li style="--i:3"><a href="#process" data-nav-link><span class="mobile-menu-index">04</span><span class="mobile-menu-label">Процесс</span></a></li>
+      <li style="--i:4"><a href="#proof" data-nav-link><span class="mobile-menu-index">05</span><span class="mobile-menu-label">Масштаб</span></a></li>
+      <li style="--i:5"><a href="#team" data-nav-link><span class="mobile-menu-index">06</span><span class="mobile-menu-label">Команда</span></a></li>
+      <li style="--i:6"><a href="#faq" data-nav-link><span class="mobile-menu-index">07</span><span class="mobile-menu-label">Вопросы</span></a></li>
+      <li style="--i:7"><a href="#contact" data-nav-link><span class="mobile-menu-index">08</span><span class="mobile-menu-label">Контакты</span></a></li>
+    </ul>
+  </nav>
+  <div class="mobile-menu-footer">
+    <a href="#contact" class="btn btn-primary">Обсудить проект</a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ================= РАЗДЕЛ 01 — ГЛАВНЫЙ ЭКРАН ================= -->
+  <section class="hero" id="hero" aria-label="Главный экран">
+    <div class="hero-scene" aria-hidden="true">
+      <div class="hero-layer hero-layer--back"></div>
+      <div class="hero-layer hero-layer--overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow" data-reveal>СОБЫТИЯ / ВПЕЧАТЛЕНИЯ / ПРОДАКШН</p>
+      <h1 class="hero-title" data-reveal>
+        <span class="hero-title-line"><span>События, которые</span></span>
+        <span class="hero-title-line"><span>становятся частью</span></span>
+        <span class="hero-title-line hero-title-accent"><span>истории</span></span>
+      </h1>
+      <p class="hero-subtitle" data-reveal>
+        Создаём пространства, атмосферу и моменты, которые превращают мероприятие в опыт.
+      </p>
+      <div class="hero-actions" data-reveal>
+        <a href="#contact" class="btn btn-primary btn-magnetic" data-magnetic>Обсудить проект</a>
+        <a href="#projects" class="btn btn-ghost btn-magnetic" data-magnetic>Смотреть работы</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <span class="hero-scroll-line"></span>
+      <span class="hero-scroll-label">прокрутите</span>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 02 — ФИЛОСОФИЯ ================= -->
+  <section class="philosophy" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="section-inner">
+      <p class="eyebrow">01 — ФИЛОСОФИЯ</p>
+
+      <h2 class="philosophy-statement" id="philosophy-title">
+        Сначала появляется идея.<br>
+        Потом — пространство.<br>
+        И только после этого <em>начинается событие.</em>
+      </h2>
+
+      <p class="philosophy-lead" data-reveal>
+        Мы не бронируем площадки и не собираем декор по каталогу. Каждый проект начинается
+        с вопроса, что должен почувствовать гость в первую секунду и в последнюю минуту —
+        и уже вокруг этого выстраивается архитектура вечера.
+      </p>
+
+      <div class="principles-grid">
+        <article class="principle" data-reveal>
+          <span class="principle-num">01</span>
+          <h3 class="principle-title">Идея</h3>
+          <p class="principle-text">Событие начинается не с площадки.</p>
+        </article>
+        <article class="principle" data-reveal>
+          <span class="principle-num">02</span>
+          <h3 class="principle-title">Пространство</h3>
+          <p class="principle-text">Архитектура создаёт первое впечатление.</p>
+        </article>
+        <article class="principle" data-reveal>
+          <span class="principle-num">03</span>
+          <h3 class="principle-title">Сценарий</h3>
+          <p class="principle-text">Каждый момент имеет своё место.</p>
+        </article>
+        <article class="principle" data-reveal>
+          <span class="principle-num">04</span>
+          <h3 class="principle-title">Эмоция</h3>
+          <p class="principle-text">Гость должен не просто увидеть событие, а почувствовать его.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 03 — ЧТО МЫ СОЗДАЁМ ================= -->
+  <section class="directions" id="directions" aria-labelledby="directions-title">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>02 — ЧТО МЫ СОЗДАЁМ</p>
+        <h2 class="section-title" id="directions-title" data-reveal>Шесть направлений,<br>одна дисциплина</h2>
+      </div>
+
+      <div class="directions-list" role="list">
+        <a href="#contact-form" class="direction-row" role="listitem" data-reveal>
+          <span class="direction-num">01</span>
+          <div class="direction-body">
+            <h3 class="direction-title">Корпоративные события</h3>
+            <p class="direction-desc">Форумы, конференции, саммиты.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#contact-form" class="direction-row" role="listitem" data-reveal>
+          <span class="direction-num">02</span>
+          <div class="direction-body">
+            <h3 class="direction-title">Брендовые проекты</h3>
+            <p class="direction-desc">Запуски продуктов, презентации, специальные проекты.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#contact-form" class="direction-row" role="listitem" data-reveal>
+          <span class="direction-num">03</span>
+          <div class="direction-body">
+            <h3 class="direction-title">Частные мероприятия</h3>
+            <p class="direction-desc">Закрытые вечера и персональные события.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#contact-form" class="direction-row" role="listitem" data-reveal>
+          <span class="direction-num">04</span>
+          <div class="direction-body">
+            <h3 class="direction-title">Церемонии и премии</h3>
+            <p class="direction-desc">Награждения, церемонии и торжественные вечера.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#contact-form" class="direction-row" role="listitem" data-reveal>
+          <span class="direction-num">05</span>
+          <div class="direction-body">
+            <h3 class="direction-title">Мероприятия в других городах и странах</h3>
+            <p class="direction-desc">Проекты в Москве, Дубае, Европе и других локациях.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#contact-form" class="direction-row" role="listitem" data-reveal>
+          <span class="direction-num">06</span>
+          <div class="direction-body">
+            <h3 class="direction-title">Креативный продакшн</h3>
+            <p class="direction-desc">Сценография, свет, декорации, контент и техническая реализация.</p>
+          </div>
+          <span class="direction-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 04 — ИЗБРАННЫЕ ПРОЕКТЫ ================= -->
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>03 — ИЗБРАННЫЕ ПРОЕКТЫ</p>
+        <h2 class="section-title" id="projects-title" data-reveal>Портфолио как<br>архитектурный журнал</h2>
+      </div>
+
+      <div class="projects-gallery">
+        <a href="#contact" class="project-card project-card--wide" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/2.png" alt="Просторный зал с архитектурным освещением, подготовленный для мероприятия ATLAS в Дубае" loading="lazy" width="1600" height="900">
+          </div>
+          <div class="project-info">
+            <span class="project-index">01</span>
+            <h3 class="project-name">ATLAS <span aria-hidden="true">/</span> Дубай <span aria-hidden="true">/</span> 2026</h3>
+            <span class="project-type">Брендовый запуск · Открыть проект</span>
+          </div>
+        </a>
+
+        <a href="#contact" class="project-card project-card--tall" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/3.png" alt="Вертикальная световая инсталляция на церемонии награждения MERIDIAN" loading="lazy" width="1200" height="1500">
+          </div>
+          <div class="project-info">
+            <span class="project-index">02</span>
+            <h3 class="project-name">MERIDIAN <span aria-hidden="true">/</span> Москва <span aria-hidden="true">/</span> 2025</h3>
+            <span class="project-type">Церемония награждения · Открыть проект</span>
+          </div>
+        </a>
+
+        <a href="#contact" class="project-card project-card--tall" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/4.png" alt="Сцена и минималистичная сценография саммита VERTEX" loading="lazy" width="1200" height="1500">
+          </div>
+          <div class="project-info">
+            <span class="project-index">03</span>
+            <h3 class="project-name">VERTEX <span aria-hidden="true">/</span> Берлин <span aria-hidden="true">/</span> 2025</h3>
+            <span class="project-type">Корпоративный саммит · Открыть проект</span>
+          </div>
+        </a>
+
+        <a href="#contact" class="project-card project-card--wide" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/5.png" alt="Панорама частного вечера LUMEN на открытой террасе" loading="lazy" width="1600" height="900">
+          </div>
+          <div class="project-info">
+            <span class="project-index">04</span>
+            <h3 class="project-name">LUMEN <span aria-hidden="true">/</span> Санкт-Петербург <span aria-hidden="true">/</span> 2024</h3>
+            <span class="project-type">Частное мероприятие · Открыть проект</span>
+          </div>
+        </a>
+
+        <a href="#contact" class="project-card project-card--small" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/6.png" alt="Деталь декора и сервировки на закрытом ужине ECHO" loading="lazy" width="900" height="900">
+          </div>
+          <div class="project-info">
+            <span class="project-index">05</span>
+            <h3 class="project-name">ECHO <span aria-hidden="true">/</span> Дубай <span aria-hidden="true">/</span> 2024</h3>
+            <span class="project-type">Закрытый ужин · Открыть проект</span>
+          </div>
+        </a>
+
+        <a href="#contact" class="project-card project-card--small" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/7.png" alt="Банкетный зал с хрустальными люстрами и круглыми столами на свадебном приёме AURUM" loading="lazy" width="900" height="900">
+          </div>
+          <div class="project-info">
+            <span class="project-index">06</span>
+            <h3 class="project-name">AURUM <span aria-hidden="true">/</span> Дубай <span aria-hidden="true">/</span> 2024</h3>
+            <span class="project-type">Свадебный банкет · Открыть проект</span>
+          </div>
+        </a>
+
+        <a href="#contact" class="project-card project-card--panorama" data-reveal data-project>
+          <div class="project-media">
+            <img src="img/8.png" alt="Широкая панорама конференц-зала форума NEXUS" loading="lazy" width="1920" height="820">
+          </div>
+          <div class="project-info">
+            <span class="project-index">07</span>
+            <h3 class="project-name">NEXUS <span aria-hidden="true">/</span> Вена <span aria-hidden="true">/</span> 2023</h3>
+            <span class="project-type">Форум · Открыть проект</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 05 — ПРОЦЕСС ================= -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>04 — КАК МЫ СОЗДАЁМ СОБЫТИЕ</p>
+        <h2 class="section-title" id="process-title" data-reveal>Путь проекта —<br>от идеи до финала</h2>
+      </div>
+
+      <ol class="process-timeline">
+        <li class="process-step" data-reveal>
+          <div class="process-step-marker" aria-hidden="true"><span>01</span></div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">Исследование</h3>
+            <p class="process-step-text">Изучаем бренд, аудиторию и задачу.</p>
+          </div>
+        </li>
+        <li class="process-step" data-reveal>
+          <div class="process-step-marker" aria-hidden="true"><span>02</span></div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">Концепция</h3>
+            <p class="process-step-text">Создаём центральную идею.</p>
+          </div>
+        </li>
+        <li class="process-step" data-reveal>
+          <div class="process-step-marker" aria-hidden="true"><span>03</span></div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">Пространство</h3>
+            <p class="process-step-text">Разрабатываем архитектуру и сценографию.</p>
+          </div>
+        </li>
+        <li class="process-step" data-reveal>
+          <div class="process-step-marker" aria-hidden="true"><span>04</span></div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">Продакшн</h3>
+            <p class="process-step-text">Собираем команду и реализуем проект.</p>
+          </div>
+        </li>
+        <li class="process-step" data-reveal>
+          <div class="process-step-marker" aria-hidden="true"><span>05</span></div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">Режиссура</h3>
+            <p class="process-step-text">Управляем каждым моментом события.</p>
+          </div>
+        </li>
+        <li class="process-step" data-reveal>
+          <div class="process-step-marker" aria-hidden="true"><span>06</span></div>
+          <div class="process-step-body">
+            <h3 class="process-step-title">Финал</h3>
+            <p class="process-step-text">Гость уходит с эмоцией, которую невозможно измерить только фотографиями.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 06 — МАСШТАБ И ДОКАЗАТЕЛЬСТВА ================= -->
+  <section class="proof" id="proof" aria-labelledby="proof-title">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>05 — МАСШТАБ</p>
+        <h2 class="section-title" id="proof-title" data-reveal>Цифры вместо обещаний</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat" data-reveal>
+          <span class="stat-number" data-counter data-target="12" data-suffix="+">0</span>
+          <span class="stat-label">лет в индустрии</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-number" data-counter data-target="240" data-suffix="+">0</span>
+          <span class="stat-label">реализованных проектов</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-number" data-counter data-target="38" data-suffix="">0</span>
+          <span class="stat-label">городов</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-number" data-counter data-target="74" data-suffix="">0</span>
+          <span class="stat-label">проверенных подрядчика</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-number" data-counter data-target="96" data-suffix="%">0</span>
+          <span class="stat-label">клиентов возвращаются с новым проектом</span>
+        </div>
+        <div class="stat stat--range" data-reveal>
+          <span class="stat-number stat-number--static">3–12</span>
+          <span class="stat-label">месяцев подготовки крупных проектов</span>
+        </div>
+      </div>
+
+      <div class="proof-strip" data-reveal aria-label="Фрагменты производства">
+        <div class="proof-strip-track">
+          <img src="img/9.png" alt="Монтаж световой конструкции на площадке" loading="lazy" width="600" height="450">
+          <img src="img/10.png" alt="Настройка сцены перед мероприятием" loading="lazy" width="600" height="450">
+          <img src="img/11.png" alt="Обсуждение чертежей площадки командой" loading="lazy" width="600" height="450">
+          <img src="img/12.png" alt="Тестирование светового оборудования backstage" loading="lazy" width="600" height="450">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 07 — КОМАНДА / FAQ / CTA ================= -->
+  <section class="team" id="team" aria-labelledby="team-title">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>06 — КОМАНДА</p>
+        <h2 class="section-title" id="team-title" data-reveal>За одним идеальным вечером стоят сотни решений, которые никто не замечает.</h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-media" data-reveal>
+          <img src="img/13.png" alt="Команда за монтажом площадки перед мероприятием" loading="lazy" width="1000" height="1250">
+        </div>
+        <ul class="team-list">
+          <li class="team-role" data-reveal><span class="team-role-num">01</span><span class="team-role-name">Креативное руководство</span></li>
+          <li class="team-role" data-reveal><span class="team-role-num">02</span><span class="team-role-name">Продюсирование</span></li>
+          <li class="team-role" data-reveal><span class="team-role-num">03</span><span class="team-role-name">Сценография</span></li>
+          <li class="team-role" data-reveal><span class="team-role-num">04</span><span class="team-role-name">Техническое руководство</span></li>
+          <li class="team-role" data-reveal><span class="team-role-num">05</span><span class="team-role-name">Контент</span></li>
+          <li class="team-role" data-reveal><span class="team-role-num">06</span><span class="team-role-name">Работа с гостями</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="section-inner section-inner--narrow">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>07 — ЧАСТЫЕ ВОПРОСЫ</p>
+        <h2 class="section-title" id="faq-title" data-reveal>Прежде чем вы напишете нам</h2>
+      </div>
+
+      <div class="accordion" data-reveal>
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-1" id="faq-question-1">
+              Когда нужно начинать подготовку?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" hidden>
+            <p>Крупные проекты закладываем на 3–12 месяцев до даты — этого требует бронирование площадок, работа с подрядчиками и разработка сценографии. Точечные форматы можно собрать быстрее.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-2" id="faq-question-2">
+              Работаете ли вы в других городах?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" hidden>
+            <p>Да. За 12 лет реализовали проекты в 38 городах, включая Москву, Дубай и площадки в Европе. Работаем с локальными подрядчиками на месте.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-3" id="faq-question-3">
+              Как формируется бюджет?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" hidden>
+            <p>Бюджет складывается из концепции, площадки, продакшна и количества гостей. После брифа присылаем структуру сметы до старта работ.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-4" id="faq-question-4">
+              Можно ли заказать только продакшн?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" hidden>
+            <p>Да, берём в работу отдельные блоки — сценографию, свет, техническую реализацию — если концепция уже готова у вас или у другой команды.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-5" id="faq-question-5">
+              Создаёте ли вы концепцию с нуля?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" hidden>
+            <p>Это основная часть работы. Начинаем с исследования бренда и аудитории, затем формируем центральную идею события.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-6" id="faq-question-6">
+              Работаете ли вы с международными подрядчиками?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" hidden>
+            <p>Да, в проектах за пределами России привлекаем проверенную сеть из 74 подрядчиков в разных странах.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-7" id="faq-question-7">
+              Сколько времени занимает реализация проекта?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-7" role="region" aria-labelledby="faq-question-7" hidden>
+            <p>От первой встречи до финального события — обычно от 3 до 12 месяцев, в зависимости от масштаба и количества локаций.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3>
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="faq-answer-8" id="faq-question-8">
+              Можно ли организовать полностью закрытое мероприятие?
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel" id="faq-answer-8" role="region" aria-labelledby="faq-question-8" hidden>
+            <p>Да, работаем с приватными форматами: закрытый список гостей, NDA с подрядчиками, ограниченный доступ к площадке.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФИНАЛЬНЫЙ CTA ПЕРЕД КОНТАКТАМИ ================= -->
+  <section class="cta-banner" aria-labelledby="cta-banner-title">
+    <div class="section-inner section-inner--narrow cta-banner-inner">
+      <h2 class="cta-banner-title" id="cta-banner-title" data-reveal>
+        У вас есть повод.<br>
+        Мы создадим пространство, в котором он <em>станет событием.</em>
+      </h2>
+      <div class="hero-actions" data-reveal>
+        <a href="#contact" class="btn btn-primary btn-magnetic" data-magnetic>Обсудить проект</a>
+        <a href="#contact-form" class="btn btn-ghost btn-magnetic" data-magnetic>Получить консультацию</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РАЗДЕЛ 08 — КОНТАКТЫ ================= -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow" data-reveal>08 — КОНТАКТЫ</p>
+        <h2 class="section-title contact-title" id="contact-title" data-reveal>Давайте создадим событие,<br>которое невозможно повторить.</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info" data-reveal>
+          <dl class="contact-details">
+            <div class="contact-detail">
+              <dt>Телефон</dt>
+              <dd><a href="tel:+74950000000">+7 495 000-00-00</a></dd>
+            </div>
+            <div class="contact-detail">
+              <dt>Email</dt>
+              <dd><a href="mailto:hello@architecture-event.ru">hello@architecture-event.ru</a></dd>
+            </div>
+            <div class="contact-detail">
+              <dt>Telegram</dt>
+              <dd><a href="https://t.me/architecture_event" target="_blank" rel="noopener">@architecture_event</a></dd>
+            </div>
+            <div class="contact-detail">
+              <dt>WhatsApp</dt>
+              <dd><a href="https://wa.me/74950000000" target="_blank" rel="noopener">Написать в WhatsApp</a></dd>
+            </div>
+          </dl>
+
+          <div class="contact-cities">
+            <span class="contact-city">Москва</span>
+            <span class="contact-city">Дубай</span>
+            <span class="contact-city">Европа</span>
+          </div>
+
+          <div class="contact-social">
+            <a href="https://t.me/architecture_event" aria-label="Telegram" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://wa.me/74950000000" aria-label="WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" data-reveal novalidate>
+          <p class="contact-form-lead">Расскажите о событии, которое вы хотите создать.</p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="field-name">Имя</label>
+              <input type="text" id="field-name" name="name" autocomplete="name" required>
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="field-company">Компания</label>
+              <input type="text" id="field-company" name="company" autocomplete="organization">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="field-email">Email</label>
+              <input type="email" id="field-email" name="email" autocomplete="email" required>
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="field-phone">Телефон</label>
+              <input type="tel" id="field-phone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="field-type">Тип мероприятия</label>
+              <select id="field-type" name="eventType">
+                <option value="">Выберите вариант</option>
+                <option value="corporate">Корпоративное событие</option>
+                <option value="brand">Брендовый проект</option>
+                <option value="private">Частное мероприятие</option>
+                <option value="ceremony">Церемония или премия</option>
+                <option value="other">Другое</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="field-city">Город</label>
+              <input type="text" id="field-city" name="city" autocomplete="address-level2">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="field-date">Дата</label>
+              <input type="date" id="field-date" name="date">
+            </div>
+            <div class="form-field">
+              <label for="field-guests">Количество гостей</label>
+              <input type="number" id="field-guests" name="guests" min="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="field-budget">Бюджет</label>
+              <select id="field-budget" name="budget">
+                <option value="">Выберите диапазон</option>
+                <option value="3-6m">3–6 млн ₽</option>
+                <option value="6-15m">6–15 млн ₽</option>
+                <option value="15-30m">15–30 млн ₽</option>
+                <option value="30m+">30 млн ₽ и выше</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field form-field--full">
+            <label for="field-comment">Комментарий</label>
+            <textarea id="field-comment" name="comment" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">Отправить задачу</button>
+
+          <p class="contact-form-success" role="status" aria-live="polite" hidden>
+            Спасибо.<br>
+            Мы получили вашу задачу и свяжемся с вами, чтобы обсудить первые идеи.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <p class="footer-copy">© 2026 / EVENT AGENCY</p>
+    <p class="footer-tagline">Создано для событий, которые имеют значение.</p>
+  </div>
+</footer>
+
+<script src="EventAgency.js" defer></script>
+</body>
+</html>
